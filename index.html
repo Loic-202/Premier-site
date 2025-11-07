@@ -1,0 +1,306 @@
+    <!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">                           <!-- 1 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- 2 -->
+  <title>DogShop — Vente de chiens </title> <!-- 3 -->
+
+  <!-- Styles simples inclus dans la page pour ne pas gérer plusieurs fichiers -->
+  <style>                                          /* 4 */
+    :root{
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: #deeb25;
+    }
+    *{box-sizing:border-box;font-family:Inter, system-ui, Arial, sans-serif} /* 5 */
+    body{margin:0;background:var(--bg);color:#111}   /* 6 */
+    header{background:linear-gradient(90deg,#0c0c0e,#c8e546);color:#fff;padding:18px} /* 7 */
+    .wrap{max-width:1000px;margin:20px auto;padding:0 16px} /* 8 */
+
+    nav{display:flex;gap:12px;align-items:center}   /* 9 */
+    .brand{font-weight:700;font-size:18px}          /* 10 */
+    .navlink{color:rgba(255,255,255,0.95);text-decoration:none;padding:8px 12px;border-radius:8px} /* 11 */
+    .navlink:hover{background:rgba(255,255,255,0.06)} /* 12 */
+
+    main{padding:12px 0}                            /* 13 */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px} /* 14 */
+    .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(13,18,30,0.06)} /* 15 */
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px} /* 16 */
+    h1{margin:6px 0 12px;font-size:20px}            /* 17 */
+    p.lead{color:var(--muted);margin:0 0 16px}      /* 18 */
+    .meta{font-size:13px;color:var(--muted)}       /* 19 */
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none} /* 20 */
+    .btn.secondary{background:#e5e7eb;color:#111}  /* 21 */
+
+    form{display:grid;gap:10px}                     /* 22 */
+    label{font-size:13px;color:var(--muted)}       /* 23 */
+    input[type=text], input[type=number], textarea{padding:10px;border-radius:8px;border:1px solid #e6e7eb} /* 24 */
+
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px} /* 25 */
+    footer{margin:36px 0;color:var(--muted);text-align:center} /* 26 */
+    .hidden{display:none}                          /* 27 */
+    .row{display:flex;gap:12px}                   /* 28 */
+  </style>
+</head>
+<body>
+
+  <!-- HEADER / NAVIGATION -->
+  <header>
+    <div class="wrap">
+      <nav>
+        <div class="brand">Dogster Shop🐶🐶 🐾</div>            <!-- 29 -->
+        <div style="flex:1"></div>                   <!-- 30 : espace flexible entre brand et liens -->
+        <a href="#" class="navlink" data-view="home">Accueil</a> <!-- 31 -->
+        <a href="#" class="navlink" data-view="list">Nos chiens</a> <!-- 32 -->
+        <a href="#" class="navlink" data-view="add">Ajouter un chien</a> <!-- 33 -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT (4 vues : home, list, detail, add) -->
+  <main class="wrap">
+    <!-- HOME VIEW -->
+    <section id="view-home">
+      <h1>Bienvenue sur Dogster Shop🐾</h1>
+      <p class="lead">Un <strong>Chien</strong> est avant tout un ami, un partenaire fidèle avec qui on fera une longue route.</p>
+
+      <div class="card">
+        <h2>Comment ça marche?
+
+        </h2>
+        <ol>
+          <li>Aller sur <strong>Nos chiens</strong> pour voir les annonces.</li>
+          <li>Ajouter un chien via <strong>Ajouter un chien</strong>.</li>
+          <li>Plus tard, on connectera tout à une vraie base de données.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- LIST VIEW -->
+    <section id="view-list" class="hidden">
+      <div class="topbar">
+        <h1>Nos Chiens à Vendre</h1>
+        <div>
+          <input id="search" type="text" placeholder="Recherche (race, nom)" style="padding:8px;border-radius:8px;border:1px solid #e6e7eb"> <!-- 34 -->
+        </div>
+      </div>
+
+      <div id="dogsGrid" class="grid"></div>         <!-- 35 : conteneur où on injecte les cartes des chiens -->
+      <div id="emptyMsg" class="hidden">Aucune annonce trouvée.</div>
+    </section>
+
+    <!-- DETAIL VIEW -->
+    <section id="view-detail" class="hidden">
+      <a href="#" id="backToList" class="navlink">← Retour à la liste</a>
+      <div id="detailCard" class="card" style="margin-top:12px"></div> <!-- 36 : contenu dynamique -->
+       <div class="card">
+      <img src="https://images.unsplash.com/photo-1558788353-f76d92427f16" alt="Golden Retriever">
+      <h3>Golden Retriever</h3>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1619983081563-430f6360274b" alt="Bulldog Français">
+      <h3>Bulldog Français</h3>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783" alt="Husky Sibérien">
+      <h3>Husky Sibérien</h3>
+    </div>
+    </section>
+
+    <!-- ADD FORM VIEW -->
+    <section id="view-add" class="hidden">
+      <script>
+  </script>
+<h1>Ajouter un chien</h1>
+      <p class="lead">Remplis les informations puis clique sur Enregistrer.</p>
+
+      <div class="card">
+        <form id="formAdd">
+          <div>
+            <label>Nom</label>
+            <input type="text" id="f_name" required>   <!-- 37 -->
+          </div>
+          <div>
+            <label>Race</label>
+            <input type="text" id="f_breed" required>  <!-- 38 -->
+          </div>
+
+          <div class="row">
+            <div style="flex:1">
+              <label>Âge (ans)</label>
+              <input type="number" id="f_age" min="0" value="1">  <!-- 39 -->
+            </div>
+            <div style="flex:1">
+              <label>Prix (FCFA)</label>
+              <input type="number" id="f_price" min="0" value="0"> <!-- 40 -->
+            </div>
+          </div>
+
+          <div>
+            <label>Description</label>
+            <textarea id="f_desc" rows="4"></textarea>  <!-- 41 -->
+          </div>
+
+          <div>
+            <label>Image URL (optionnel)</label>
+            <input type="text" id="f_image" placeholder="https://..."> <!-- 42 -->
+          </div>
+
+          <div style="margin-top:6px">
+            <button type="submit" class="btn">Enregistrer</button> <!-- 43 -->
+            <button type="button" id="clearStorage" class="btn secondary">Réinitialiser données</button> <!-- 44 -->
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      Prototype — pas encore de paiement ni de vérification d'éleveur.
+    </footer>
+  </main>
+
+  <!-- JAVASCRIPT : rend la page interactive -->
+  <script>
+    // --------------- Helpers for view switching ---------------
+    const views = {
+      home: document.getElementById('view-home'),
+      list: document.getElementById('view-list'),
+      detail: document.getElementById('view-detail'),
+      add: document.getElementById('view-add')
+    };
+
+    // nav links (Accueil / Nos chiens / Ajouter)
+    const navlinks = document.querySelectorAll('[data-view]');
+    navlinks.forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      if (a.getAttribute('data-view') === 'add') {
+        
+        const pwd = prompt("Mot de passe pour accéder à cette page :");
+        if(pwd !== "Bull Dog"){ // remplace par ton mot de passe
+          document.body.innerHTML = "<h2>Accès refusé</h2>";
+        } else {       // empêche le comportement normal du lien
+          showView(a.dataset.view); 
+        }
+        return
+      }                     // empêche le comportement normal du lien
+      showView(a.dataset.view);                  // affiche la vue liée au lien
+    }));
+
+    function showView(name){
+      // cache toutes les vues
+      Object.values(views).forEach(v => v.classList.add('hidden'));
+      // affiche la vue demandée
+      views[name].classList.remove('hidden');
+      // si on montre la liste : re-render
+      if(name === 'list') renderList();
+    }
+
+    // --------------- Données (localStorage pour prototype) ---------------
+    const SAMPLE = [
+      {id:1, name:'Rex', breed:'Berger Allemand', age:2, price:200000, desc:'Chien fidèle et joueur.', image:'BUYGU9Pq.jpeg'},
+      {id:2, name:'Luna', breed:'Labrador', age:1, price:150000, desc:'Très douce avec les enfants.', image:'Labrador.jpeg'},
+      {id:3, name:'Milo', breed:'Bouledogue', age:3, price:250000, desc:'Calme et affectueux.', image:'Bull_Dog.jpeg'},
+      {id:5, name:'Shadow', breed: 'Cane corso',age:2, price:350000, desc:'Chien de garde massif.', image:'/home/loic_202/E-Commerce/Images/cane.jpeg'},
+      {id:6, name:'Shadow', breed: 'Malinois',age:1, price:350000, desc:'Chien de garde de petit gabarie utilise notamment dans la police.', image:'Malinois.jpeg'},
+      {id:7, name:'Ares', breed: 'Dog Allemand',age:1, price:450000, desc:'Doux et affectueux.', image:'Dog_Allemand.jpeg'},
+    ]; ;
+      
+
+    // charge les annonces depuis localStorage (ou initialise avec SAMPLE)
+    function loadDogs(){
+      const raw = localStorage.getItem('dogs_v1');
+      if(!raw){ localStorage.setItem('dogs_v1', JSON.stringify(SAMPLE)); return SAMPLE; }
+      try{ return JSON.parse(raw); } catch(e){ localStorage.setItem('dogs_v1', JSON.stringify(SAMPLE)); return SAMPLE; }
+    }
+    function saveDogs(arr){ localStorage.setItem('dogs_v1', JSON.stringify(arr)); }
+
+    // --------------- Rendu de la liste ---------------
+    function renderList(filter=''){
+      const grid = document.getElementById('dogsGrid');
+      const empty = document.getElementById('emptyMsg');
+      const dogs = loadDogs();
+      const q = filter.trim().toLowerCase();
+      const filtered = dogs.filter(d => d.name.toLowerCase().includes(q) || d.breed.toLowerCase().includes(q));
+      grid.innerHTML = '';
+      if(filtered.length === 0){ empty.classList.remove('hidden'); return; } else empty.classList.add('hidden');
+
+      filtered.forEach(d => {
+        const div = document.createElement('div'); div.className = 'card';
+        const img = document.createElement('img');
+        img.src = d.image || 'https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=1400&auto=format&fit=crop&s=placeholder';
+        const h = document.createElement('h3'); h.textContent = d.name + ' — ' + d.breed;
+        const meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = d.age + ' ans · ' + (d.price>0? d.price+' FCFA' : 'Prix sur demande');
+        const p = document.createElement('p'); p.textContent = d.desc;
+        const btn = document.createElement('a'); btn.href = '#'; btn.className = 'btn'; btn.textContent = 'Voir';
+        btn.addEventListener('click', (e) => { e.preventDefault(); showDetail(d.id); });
+        div.appendChild(img); div.appendChild(h); div.appendChild(meta); div.appendChild(p); div.appendChild(btn);
+        grid.appendChild(div);
+      });
+    }
+
+    // --------------- Détail d'une annonce ---------------
+    function showDetail(id){
+      const dogs = loadDogs();
+      const d = dogs.find(x => x.id == id);
+      if(!d) return alert('Annonce introuvable');
+      const card = document.getElementById('detailCard');
+      card.innerHTML = `
+        <img src="${d.image || 'https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=1400&auto=format&fit=crop&s=placeholder'}" alt="${d.name}">
+        <h2 style="margin-top:10px">${d.name} — ${d.breed}</h2>
+        <div class="meta">${d.age} ans · ${d.price>0? d.price+' FCFA' : 'Prix sur demande'}</div>
+        <p style="margin-top:8px">${d.desc}</p>
+        <div style="margin-top:12px"><a href="#" id="contactSeller" class="btn">Contacter le vendeur</a></div>
+      `;
+      showView('detail');
+    }
+
+    // back to list link
+    document.getElementById('backToList').addEventListener('click', e => { e.preventDefault(); showView('list'); });
+
+    // search input
+    document.getElementById('search').addEventListener('input', e => { renderList(e.target.value); });
+
+    // --------------- Ajouter un chien ---------------
+    document.getElementById('formAdd').addEventListener('submit', e => {
+      e.preventDefault();
+      const dogs = loadDogs();
+      const nextId = dogs.reduce((a,b) => Math.max(a,b.id), 0) + 1;
+      const newDog = {
+        id: nextId,
+        name: document.getElementById('f_name').value.trim(),
+        breed: document.getElementById('f_breed').value.trim(),
+        age: Number(document.getElementById('f_age').value) || 0,
+        price: Number(document.getElementById('f_price').value) || 0,
+        desc: document.getElementById('f_desc').value.trim(),
+        image: document.getElementById('f_image').value.trim()
+      };
+      dogs.push(newDog); saveDogs(dogs);
+      alert('Annonce ajoutée !');
+      e.target.reset();
+      showView('list');
+    });
+
+    // clear localStorage (reset data)
+    document.getElementById('clearStorage').addEventListener('click', () => {
+      if(confirm('Réinitialiser toutes les données locales ?')){ localStorage.removeItem('dogs_v1'); location.reload(); }
+    });
+
+    // initialisation : si pas de données, on met SAMPLE, puis on montre la home
+    if(!localStorage.getItem('dogs_v1')) saveDogs(SAMPLE);
+    showView('home');
+  </script>
+
+  <footer>By loic_202☑️
+            656236750
+  </footer>
+    <div id="app"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+</body>
+</html>
